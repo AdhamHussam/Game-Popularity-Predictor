@@ -229,7 +229,7 @@ class Preprocessor:
                 df[self.target_col] = df[self.target_col].fillna("missing").astype(str).str.strip()
                 df.loc[df[self.target_col] == "", self.target_col] = "missing"
             else:
-                # Regression target (Milestone 1 - e.g., RecommenderCount)
+                # Regression target (Milestone 1 - e.g., RecommendationCount)
                 df[self.target_col] = pd.to_numeric(df[self.target_col], errors="coerce").fillna(0)
 
         numeric_cols = [c for c in df.columns if c not in cat_cols + [self.target_col]]

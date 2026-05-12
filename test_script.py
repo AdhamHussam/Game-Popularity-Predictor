@@ -11,22 +11,12 @@ from sklearn.metrics import (
     r2_score
 )
 
-# Notice we are importing from the src folder!
 from src.preprocessing import Preprocessor
 
-"""
-for classification:
-    python test_script.py --test-data "path/to/unseen_data.csv" --model-path "models/best_classification_model.pkl" --task classification --target-col "GamePopularity"
-
-for regression:
-    python test_script.py --test-data "path/to/unseen_data.csv" --model-path "models/best_regression_model.pkl" --task regression --target-col "RecommenderCount"
-
-    
-Open your terminal, make sure you are in the root directory of your project, and run these two commands:
+"""    
 1. `python src/train_regression.py`
 2. `python src/train_classification.py`
 
-This will train your models and save them as .pkl files in the "models" directory. Then you can use the above commands to test them on unseen data.
 """
 def main():
     parser = argparse.ArgumentParser(description="Unified Test Script for Milestone 1 & 2")
@@ -37,7 +27,7 @@ def main():
     parser.add_argument("--task", type=str, choices=["classification", "regression"], required=True,
                         help="Specify if this is a classification or regression task")
     parser.add_argument("--target-col", type=str, required=True, 
-                        help="The target column name (e.g., 'GamePopularity' or 'RecommenderCount')")
+                        help="The target column name (e.g., 'GamePopularity' or 'RecommendationCount')")
     args = parser.parse_args()
 
     print(f"\n--- Loading model from {args.model_path} ---")

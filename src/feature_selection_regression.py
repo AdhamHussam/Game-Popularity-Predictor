@@ -8,7 +8,6 @@ from sklearn.model_selection import train_test_split
 
 from preprocessing import Preprocessor
 
-
 class FeatureSelectorRegression:
     """
     Simple milestone 1 feature-selection pipeline:
@@ -18,7 +17,7 @@ class FeatureSelectorRegression:
     4) save top-k dataset for downstream training
     """
 
-    def __init__(self, file_path, target_col="RecommenderCount", random_state=42):
+    def __init__(self, file_path, target_col="RecommendationCount", random_state=42):
         self.file_path = file_path
         self.target_col = target_col
         self.random_state = random_state
@@ -97,7 +96,7 @@ def main():
         default="data/milestone1_train.csv", # Update this default path to match your data structure
         help="Path to training CSV file",
     )
-    parser.add_argument("--target-col", type=str, default="RecommenderCount", help="Regression target column")
+    parser.add_argument("--target-col", type=str, default="RecommendationCount", help="Regression target column")
     parser.add_argument("--top-k", type=int, default=20, help="Number of top features to keep")
     parser.add_argument("--test-size", type=float, default=0.2, help="Test split ratio")
     parser.add_argument("--output-dir", type=str, default="milestone1", help="Output folder")
