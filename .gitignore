@@ -1,0 +1,24 @@
+t *.mp4
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.log
+*.bak
+*.tmp
+*.swp
+.DS_Store
+.idea/
+.vscode/
+*.egg-info/
+dist/
+build/
+*.egg
+*.whl
+*.xlsx
+*.csv
+Milestone\ 2\ *
+Online\ *

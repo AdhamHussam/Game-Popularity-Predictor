@@ -1,0 +1,33 @@
+Baseline model: RandomForestClassifier
+Target: GamePopularity
+Top-k: 15
+Accuracy: 0.9247
+Weighted F1: 0.9113
+
+Classification report:
+              precision    recall  f1-score   support
+
+        High       0.84      0.88      0.86       260
+         Low       0.95      0.98      0.97      1882
+      Medium       0.44      0.15      0.23       130
+
+    accuracy                           0.92      2272
+   macro avg       0.74      0.67      0.68      2272
+weighted avg       0.91      0.92      0.91      2272
+
+Top selected features:
+1. SteamSpyPlayersVariance
+2. SteamSpyPlayersEstimate
+3. SteamSpyPlayersVariance_log
+4. SteamSpyPlayersEstimate_log
+5. SteamSpyOwners
+6. SteamSpyOwners_log
+7. SteamSpyOwnersVariance_log
+8. SteamSpyOwnersVariance
+9. PlayersToOwnersRatio
+10. DaysSinceRelease
+11. DetailedDescrip_Len
+12. AboutText_Len
+13. ReleaseYear
+14. Metacritic
+15. MoviesPerScreenshot

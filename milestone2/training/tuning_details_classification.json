@@ -1,0 +1,44 @@
+{
+  "logistic_regression": {
+    "best_cv_score_f1_weighted": 0.8833434280592565,
+    "best_params": {
+      "model__solver": "saga",
+      "model__C": 4.328761281083057
+    }
+  },
+  "svm_rbf": {
+    "best_cv_score_f1_weighted": 0.8814291419180464,
+    "best_params": {
+      "model__gamma": "auto",
+      "model__C": 35.93813663804626
+    }
+  },
+  "knn": {
+    "best_cv_score_f1_weighted": 0.8912753717315821,
+    "best_params": {
+      "model__weights": "distance",
+      "model__p": 1,
+      "model__n_neighbors": 7
+    }
+  },
+  "random_forest": {
+    "best_cv_score_f1_weighted": 0.9084778891424063,
+    "best_params": {
+      "n_estimators": 200,
+      "min_samples_split": 2,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "max_depth": null
+    }
+  },
+  "hist_gradient_boosting": {
+    "best_cv_score_f1_weighted": 0.9087165418027624,
+    "best_params": {
+      "min_samples_leaf": 40,
+      "max_iter": 250,
+      "max_depth": 10,
+      "learning_rate": 0.03,
+      "l2_regularization": 0.1
+    }
+  }
+}

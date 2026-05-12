@@ -1,0 +1,96 @@
+Milestone 2 Classification model tuning reports
+Target: GamePopularity
+Train rows: 9085, Test rows: 2272
+Selected feature count: 15
+
+=== logistic_regression ===
+Best CV f1_weighted: 0.8833
+Test accuracy: 0.8622
+Test f1_weighted: 0.8898
+Test f1_macro: 0.7225
+Best params: {'model__solver': 'saga', 'model__C': np.float64(4.328761281083057)}
+Classification report:
+              precision    recall  f1-score   support
+
+        High       0.90      0.78      0.83       260
+         Low       0.99      0.88      0.93      1882
+      Medium       0.27      0.78      0.40       130
+
+    accuracy                           0.86      2272
+   macro avg       0.72      0.81      0.72      2272
+weighted avg       0.94      0.86      0.89      2272
+
+
+=== svm_rbf ===
+Best CV f1_weighted: 0.8814
+Test accuracy: 0.8530
+Test f1_weighted: 0.8770
+Test f1_macro: 0.6700
+Best params: {'model__gamma': 'auto', 'model__C': np.float64(35.93813663804626)}
+Classification report:
+              precision    recall  f1-score   support
+
+        High       0.77      0.76      0.77       260
+         Low       0.98      0.89      0.93      1882
+      Medium       0.22      0.52      0.31       130
+
+    accuracy                           0.85      2272
+   macro avg       0.66      0.72      0.67      2272
+weighted avg       0.91      0.85      0.88      2272
+
+
+=== knn ===
+Best CV f1_weighted: 0.8913
+Test accuracy: 0.9080
+Test f1_weighted: 0.8956
+Test f1_macro: 0.6569
+Best params: {'model__weights': 'distance', 'model__p': 1, 'model__n_neighbors': 7}
+Classification report:
+              precision    recall  f1-score   support
+
+        High       0.86      0.78      0.82       260
+         Low       0.93      0.98      0.95      1882
+      Medium       0.32      0.15      0.20       130
+
+    accuracy                           0.91      2272
+   macro avg       0.70      0.63      0.66      2272
+weighted avg       0.89      0.91      0.90      2272
+
+
+=== random_forest ===
+Best CV f1_weighted: 0.9085
+Test accuracy: 0.9217
+Test f1_weighted: 0.9223
+Test f1_macro: 0.7450
+Best params: {'n_estimators': 200, 'min_samples_split': 2, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': None}
+Classification report:
+              precision    recall  f1-score   support
+
+        High       0.83      0.88      0.86       260
+         Low       0.97      0.96      0.97      1882
+      Medium       0.41      0.42      0.41       130
+
+    accuracy                           0.92      2272
+   macro avg       0.74      0.75      0.74      2272
+weighted avg       0.92      0.92      0.92      2272
+
+
+=== hist_gradient_boosting ===
+Best CV f1_weighted: 0.9087
+Test accuracy: 0.9208
+Test f1_weighted: 0.9131
+Test f1_macro: 0.7013
+Best params: {'min_samples_leaf': 40, 'max_iter': 250, 'max_depth': 10, 'learning_rate': 0.03, 'l2_regularization': 0.1}
+Classification report:
+              precision    recall  f1-score   support
+
+        High       0.82      0.85      0.84       260
+         Low       0.95      0.98      0.97      1882
+      Medium       0.41      0.24      0.30       130
+
+    accuracy                           0.92      2272
+   macro avg       0.73      0.69      0.70      2272
+weighted avg       0.91      0.92      0.91      2272
+
+
+Best model saved to: models/best_classification_model.pkl

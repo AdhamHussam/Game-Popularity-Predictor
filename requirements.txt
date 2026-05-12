@@ -1,0 +1,9 @@
+ipykernel
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+xgboost
+tqdm
+streamlit==1.32.0

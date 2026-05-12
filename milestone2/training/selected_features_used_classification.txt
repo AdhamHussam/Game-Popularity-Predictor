@@ -1,0 +1,15 @@
+1. RequiredAge
+2. DemoCount
+3. DeveloperCount
+4. DLCCount
+5. Metacritic
+6. MovieCount
+7. PackageCount
+8. PublisherCount
+9. ScreenshotCount
+10. SteamSpyOwners
+11. SteamSpyOwnersVariance
+12. SteamSpyPlayersEstimate
+13. SteamSpyPlayersVariance
+14. AchievementCount
+15. AchievementHighlightedCount

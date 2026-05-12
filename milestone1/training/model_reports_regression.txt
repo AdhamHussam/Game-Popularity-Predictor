@@ -1,0 +1,41 @@
+Milestone 1 Regression model tuning reports
+Target: RecommendationCount
+Train rows: 9085, Test rows: 2272
+Selected feature count: 15
+
+=== ridge_regression ===
+Best CV R2: -0.7662
+Test R2 Score: 0.6107
+Test RMSE: 3641.7292
+Test MAE: 1318.5090
+Best params: {'model__solver': 'sparse_cg', 'model__alpha': np.float64(100.0)}
+
+=== svr_rbf ===
+Best CV R2: 0.0386
+Test R2 Score: 0.1716
+Test RMSE: 5312.2611
+Test MAE: 745.2784
+Best params: {'model__gamma': 0.01, 'model__C': np.float64(100.0)}
+
+=== knn ===
+Best CV R2: 0.6413
+Test R2 Score: 0.6788
+Test RMSE: 3307.8851
+Test MAE: 568.0857
+Best params: {'model__weights': 'uniform', 'model__p': 1, 'model__n_neighbors': 5}
+
+=== random_forest ===
+Best CV R2: 0.6196
+Test R2 Score: 0.4795
+Test RMSE: 4210.6222
+Test MAE: 593.9431
+Best params: {'n_estimators': 200, 'min_samples_split': 2, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': None}
+
+=== hist_gradient_boosting ===
+Best CV R2: 0.3042
+Test R2 Score: 0.4704
+Test RMSE: 4247.5866
+Test MAE: 774.4923
+Best params: {'min_samples_leaf': 20, 'max_iter': 400, 'max_depth': 5, 'learning_rate': 0.01, 'l2_regularization': 1.0}
+
+Best model saved to: models/best_regression_model.pkl
