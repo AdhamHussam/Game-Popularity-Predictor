@@ -13,7 +13,7 @@ from sklearn.metrics import (
 
 from src.preprocessing import Preprocessor
 
-"""    
+"""    Run :
 1. `python src/train_regression.py`
 2. `python src/train_classification.py`
 
@@ -35,37 +35,29 @@ def main():
         model = pickle.load(f)
 
     print(f"--- Loading and preprocessing test data from {args.test_data} ---")
-    # Initialize your unified preprocessor
     preprocessor = Preprocessor(file_path=args.test_data, target_col=args.target_col)
     
-    # Preprocess test data (do not drop problematic rows to maintain row count for predictions)
     df_processed = preprocessor.preprocess(drop_problematic=False)
     
-    # Run the data through your feature selection preparation mapping
     X_test, y_true = preprocessor.prepare_for_feature_selection(df_processed)
 
-    # Align columns: Ensure test data has the exact same features the model was trained on
     if hasattr(model, "feature_names_in_"):
         expected_features = list(model.feature_names_in_)
         
-        # Add any missing features with default value 0 (happens if an unseen category wasn't encoded)
         missing_cols = set(expected_features) - set(X_test.columns)
         for col in missing_cols:
             X_test[col] = 0
             
-        # Keep only the features the model expects, in the exact correct order
         X_test = X_test[expected_features]
 
     print("--- Generating predictions ---")
     y_pred = model.predict(X_test)
 
-    # Save predictions to a CSV file
     output_df = pd.DataFrame({"Actual": y_true, "Predicted": y_pred})
     output_csv = f"test_predictions_{args.task}.csv"
     output_df.to_csv(output_csv, index=False)
     print(f"Predictions successfully saved to {output_csv}\n")
 
-    # Evaluate the model and show required metrics
     print("=== Evaluation Metrics ===")
     if args.task == "classification":
         acc = accuracy_score(y_true, y_pred)
